@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karina Nova Leal — Psicóloga Clínica en Puente Alto y Online</title>
+  <meta name="description" content="Psicóloga especialista en infancia, adolescencia, competencias parentales, ansiedad y depresión. Atención presencial en Puente Alto y online. Registro SIS 662490." />
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --surface: #ffffff;
+      --surface-soft: #efeae0;
+      --ink: #1f2421;
+      --ink-muted: #4f5852;
+      --border: #dcd5c8;
+      --primary: #2d5a47;
+      --primary-hover: #214436;
+      --primary-ink: #ffffff;
+      --accent-warm: #8c4a2f;
+      --focus: #1f6f5b;
+      --radius: 8px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: var(--primary); text-underline-offset: 3px; }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header.site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: block;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    nav[aria-label="Navegación principal"] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: 0.92rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--primary); }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+
+    section {
+      padding: 3.25rem 0;
+    }
+    section.alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 3.75rem 0 3.25rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+      line-height: 1.2;
+      margin: 0 0 1rem;
+      font-weight: 700;
+    }
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.5rem;
+      max-width: 60ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .trust-line {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+    }
+    .info-panel h2 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      margin: 0 0 0.85rem;
+    }
+    .facts-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .facts-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+    .facts-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .facts-list strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    h2.section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      margin: 0 0 0.65rem;
+      line-height: 1.25;
+    }
+    .section-intro {
+      color: var(--ink-muted);
+      margin: 0 0 1.75rem;
+      max-width: 66ch;
+    }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    @media (max-width: 700px) {
+      .areas-grid { grid-template-columns: 1fr; }
+    }
+    .area-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+    }
+    .area-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+    .area-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .foundation-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent-warm);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.25rem 1.4rem;
+    }
+    .foundation-box h3 {
+      font-family: var(--font-serif);
+      margin: 0 0 0.5rem;
+      font-size: 1.12rem;
+    }
+    .foundation-box p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .steps-list {
+      counter-reset: paso;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    @media (max-width: 760px) {
+      .steps-list { grid-template-columns: 1fr; }
+    }
+    .steps-list li {
+      counter-increment: paso;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+    .steps-list li::before {
+      content: "Paso " counter(paso);
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .steps-list h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+    }
+    .steps-list p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .cta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .cta-box h2 {
+      font-family: var(--font-serif);
+      margin: 0 0 0.4rem;
+      font-size: 1.45rem;
+    }
+    .cta-box p {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 54ch;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0 2.5rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#inicio">
+        <span class="brand-name">Karina Nova Leal</span>
+        <span class="brand-sub">Psicóloga Clínica · Registro SIS N° 662490</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#areas">Áreas de atención</a>
+        <a href="#enfoque">Enfoque y trayectoria</a>
+        <a href="#como-agendar">Cómo agendar</a>
+        <a class="btn-primary" href="https://calendar.app.google/8YVkHSHed1fy5e6p8" target="_blank" rel="noopener noreferrer">Agendar hora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Acompañamiento psicológico cercano, con mirada sistémica y biopsicosocial</h1>
+          <p class="hero-lead">
+            Especialista en infancia, adolescencia, fortalecimiento de competencias parentales y abordaje de cuadros ansiosos y depresivos. Atención presencial en Puente Alto y modalidad online para todo Chile.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://calendar.app.google/8YVkHSHed1fy5e6p8" target="_blank" rel="noopener noreferrer">Agendar hora online</a>
+            <a class="btn-secondary" href="https://wa.me/56964870976?text=Hola%20Karina%2C%20quiero%20consultar%20por%20una%20hora%20de%20atenci%C3%B3n%20psicol%C3%B3gica" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+          </div>
+          <p class="trust-line">
+            Más de 10 años de experiencia clínica y en red de protección especializada · Emisión de boleta para reembolso.
+          </p>
+        </div>
+
+        <aside class="info-panel" aria-label="Datos prácticos de atención">
+          <h2>Información práctica</h2>
+          <ul class="facts-list">
+            <li>
+              <strong>Modalidad de atención</strong>
+              Presencial en Puente Alto, Santiago, y atención online.
+            </li>
+            <li>
+              <strong>Registro Nacional de Prestadores de Salud</strong>
+              Inscripción N° 662490 (Superintendencia de Salud).
+            </li>
+            <li>
+              <strong>Boleta y reembolso</strong>
+              Emisión de boleta de honorarios apta para reembolso Isapre y seguros complementarios.
+            </li>
+            <li>
+              <strong>Contacto directo</strong>
+              <a href="https://wa.me/56964870976" target="_blank" rel="noopener noreferrer">+56 9 6487 0976 (WhatsApp)</a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="areas" class="alt">
+      <div class="container">
+        <h2 class="section-title">Áreas de atención clínica</h2>
+        <p class="section-intro">
+          Cada proceso terapéutico se diseña a partir de la realidad particular de la persona, su familia y su entorno cotidiano.
+        </p>
+        <div class="areas-grid">
+          <article class="area-card">
+            <h3>Infancia y adolescencia</h3>
+            <p>Evaluación y acompañamiento emocional en etapas clave del desarrollo, dificultades escolares, cambios familiares y regulación emocional.</p>
+          </article>
+          <article class="area-card">
+            <h3>Competencias parentales</h3>
+            <p>Orientación práctica para madres, padres y cuidadores que buscan fortalecer el vínculo, la comunicación y el acompañamiento respetuoso.</p>
+          </article>
+          <article class="area-card">
+            <h3>Ansiedad y manejo del estrés</h3>
+            <p>Abordaje clínico de cuadros ansiosos, sobrecarga cotidiana y herramientas concretas para recuperar equilibrio y bienestar.</p>
+          </article>
+          <article class="area-card">
+            <h3>Cuadros depresivos y estado de ánimo</h3>
+            <p>Espacio terapéutico confidencial y sostenido para atravesar momentos de desánimo, duelo o agotamiento emocional.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="enfoque">
+      <div class="container two-col">
+        <div>
+          <h2 class="section-title">Enfoque terapéutico y trayectoria</h2>
+          <p>
+            Cuento con más de una década de experiencia en la red de protección especializada. En mi práctica clínica integro los <strong>modelos sistémico y biopsicosocial</strong>, entendiendo que el bienestar de una persona está estrechamente ligado a sus vínculos, su historia y su contexto.
+          </p>
+          <p>
+            Esto permite construir objetivos claros y realistas, acompañando tanto a niños y adolescentes como a sus familias y adultos que buscan un espacio profesional y humano.
+          </p>
+        </div>
+
+        <aside class="foundation-box" aria-label="Dirección en Fundación para la Acción Biopsicosocial">
+          <h3>Fundación para la Acción Biopsicosocial</h3>
+          <p>
+            Actualmente mi desarrollo profesional también está orientado a la dirección de la <strong>Fundación para la Acción Biopsicosocial</strong>, impulsando proyectos de prevención, intervención y apoyo psicosocial orientados a generar cambios sostenibles y tempranos en personas, familias y niños, promoviendo un desarrollo saludable desde la primera infancia.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="como-agendar" class="alt">
+      <div class="container">
+        <h2 class="section-title">Cómo agendar tu sesión</h2>
+        <p class="section-intro">
+          Puedes reservar directamente en el calendario o escribir por WhatsApp si tienes dudas previas sobre modalidad o horarios.
+        </p>
+        <ol class="steps-list">
+          <li>
+            <h3>Elige tu horario</h3>
+            <p>Selecciona el día y hora disponible en el calendario online o consulta por WhatsApp al +56 9 6487 0976.</p>
+          </li>
+          <li>
+            <h3>Define modalidad</h3>
+            <p>Atención presencial en Puente Alto (Santiago) o sesión online por videollamada desde cualquier comuna.</p>
+          </li>
+          <li>
+            <h3>Recibe tu boleta</h3>
+            <p>Se emite boleta electrónica tras la atención para gestionar reembolso en tu Isapre o seguro complementario.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>¿Quieres consultar disponibilidad?</h2>
+            <p>Agenda directamente en línea o envíame un mensaje breve por WhatsApp para orientarte sobre la primera sesión.</p>
+          </div>
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a class="btn-primary" href="https://calendar.app.google/8YVkHSHed1fy5e6p8" target="_blank" rel="noopener noreferrer">Agendar en Google Calendar</a>
+            <a class="btn-secondary" href="https://wa.me/56964870976?text=Hola%20Karina%2C%20quisiera%20consultar%20disponibilidad%20para%20una%20sesi%C3%B3n" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong>Karina Nova Leal | Psicóloga</strong> · Puente Alto, Santiago, Chile · Registro SIS N° 662490
+      </div>
+      <div>
+        <a href="https://maps.google.com/?cid=3110276102068513254" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps</a> ·
+        <a href="https://wa.me/56964870976" target="_blank" rel="noopener noreferrer">WhatsApp +56 9 6487 0976</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
