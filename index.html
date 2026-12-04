@@ -309,6 +309,72 @@
       max-width: 54ch;
     }
 
+    .payment-banner {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-warm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.75rem;
+    }
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .payment-grid { grid-template-columns: 1fr; }
+    }
+    .payment-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+    .payment-card h3 {
+      font-family: var(--font-serif);
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+    .payment-methods {
+      margin: 0.75rem 0 1.2rem;
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+    .payment-methods li { margin-bottom: 0.3rem; }
+
+    dialog.pay-dialog {
+      max-width: 480px;
+      width: calc(100% - 2rem);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 1.5rem;
+    }
+    dialog.pay-dialog::backdrop {
+      background: rgba(31, 36, 33, 0.55);
+    }
+    dialog.pay-dialog h3 {
+      font-family: var(--font-serif);
+      margin: 0 0 0.5rem;
+      font-size: 1.25rem;
+    }
+    .demo-result {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .demo-result[hidden] { display: none; }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 1.75rem 0 2.5rem;
@@ -333,6 +399,7 @@
       <nav aria-label="Navegación principal">
         <a href="#areas">Áreas de atención</a>
         <a href="#enfoque">Enfoque y trayectoria</a>
+        <a href="#pago-online">Pago con tarjeta</a>
         <a href="#como-agendar">Cómo agendar</a>
         <a class="btn-primary" href="https://calendar.app.google/8YVkHSHed1fy5e6p8" target="_blank" rel="noopener noreferrer">Agendar hora</a>
       </nav>
@@ -349,6 +416,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn-primary" href="https://calendar.app.google/8YVkHSHed1fy5e6p8" target="_blank" rel="noopener noreferrer">Agendar hora online</a>
+            <button type="button" class="btn-secondary" data-open-payment>Pagar sesión con tarjeta</button>
             <a class="btn-secondary" href="https://wa.me/56964870976?text=Hola%20Karina%2C%20quiero%20consultar%20por%20una%20hora%20de%20atenci%C3%B3n%20psicol%C3%B3gica" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
           </div>
           <p class="trust-line">
@@ -428,6 +496,51 @@
       </div>
     </section>
 
+    <section id="pago-online">
+      <div class="container">
+        <span class="payment-banner">Modo prueba · Vista previa para aprobación</span>
+        <h2 class="section-title">Pago online de sesión</h2>
+        <p class="section-intro">
+          Permite que tus pacientes paguen su sesión con tarjeta de débito o crédito en un clic, sin necesidad de pedir transferencias manuales.
+        </p>
+        <div class="payment-grid">
+          <div class="payment-card">
+            <h3>Botón de pago conectado a pasarela chilena</h3>
+            <p style="margin:0; font-size:0.94rem; color:var(--ink-muted);">
+              Al activar tu enlace oficial (Flow con Webpay/Transbank o Mercado Pago), este botón lleva directamente al checkout seguro de tu cuenta.
+            </p>
+            <ul class="payment-methods">
+              <li>Tarjetas de débito (Redcompra) y crédito en cuotas.</li>
+              <li>Comprobante automático y abono directo a tu cuenta bancaria.</li>
+              <li>Emisión de boleta electrónica para reembolso Isapre / seguro complementario.</li>
+            </ul>
+            <div class="hero-actions" style="margin-bottom:0;">
+              <button type="button" class="btn-primary" data-open-payment>Probar botón de pago con tarjeta</button>
+              <a class="btn-secondary" href="https://wa.me/56964870976?text=Hola%20Karina%2C%20necesito%20los%20datos%20para%20pagar%20mi%20sesi%C3%B3n" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+            </div>
+          </div>
+
+          <aside class="info-panel" aria-label="Resumen de estado de pago">
+            <h2>Estado actual: demostración</h2>
+            <ul class="facts-list">
+              <li>
+                <strong>Cobro real</strong>
+                Desactivado (modo prueba sin cargo a tarjeta).
+              </li>
+              <li>
+                <strong>Valor de sesión</strong>
+                Se configura directamente al crear el link en Flow, Mercado Pago o Webpay.cl.
+              </li>
+              <li>
+                <strong>Activación definitiva</strong>
+                Basta pegar el enlace oficial de pago y queda operando en minutos.
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section id="como-agendar" class="alt">
       <div class="container">
         <h2 class="section-title">Cómo agendar tu sesión</h2>
@@ -478,5 +591,47 @@
       </div>
     </div>
   </footer>
+  <dialog id="payment-dialog" class="pay-dialog" aria-labelledby="pay-dialog-title">
+    <span class="payment-banner">Modo prueba · Sin cobro real</span>
+    <h3 id="pay-dialog-title">Vista previa de pago con tarjeta</h3>
+    <p style="margin:0 0 0.85rem; font-size:0.93rem; color:var(--ink-muted);">
+      Así verá el paciente el acceso al pago de sesión de <strong>Karina Nova Leal | Psicóloga</strong>. Cuando actives tu enlace de <strong>Flow (Webpay/Transbank)</strong>, <strong>Mercado Pago</strong> o <strong>Webpay.cl</strong>, este botón abrirá directamente la pasarela oficial.
+    </p>
+    <div class="hero-actions" style="margin-bottom:0.5rem;">
+      <button type="button" class="btn-primary" id="btn-simulate-checkout">Simular paso a pasarela (Demo)</button>
+      <button type="button" class="btn-secondary" id="btn-close-dialog">Cerrar</button>
+    </div>
+    <div id="demo-result" class="demo-result" role="status" aria-live="polite" hidden>
+      <strong>Simulación completada:</strong> en producción, aquí el paciente entra al checkout seguro de Webpay/Transbank o Mercado Pago, paga con débito o crédito y recibe su comprobante automáticamente (no se ingresan datos de tarjeta en esta página).
+    </div>
+  </dialog>
+
+  <script>
+    // Opción 1 (producción): pegar aquí el enlace oficial de Flow.cl, Mercado Pago o Webpay.cl.
+    // Mientras esté vacío (""), el botón abre la vista previa en modo prueba sin realizar cobros.
+    const PAYMENT_LINK_URL = "";
+
+    const dialog = document.getElementById("payment-dialog");
+    const demoResult = document.getElementById("demo-result");
+
+    document.querySelectorAll("[data-open-payment]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (PAYMENT_LINK_URL) {
+          window.open(PAYMENT_LINK_URL, "_blank", "noopener,noreferrer");
+          return;
+        }
+        demoResult.hidden = true;
+        dialog.showModal();
+      });
+    });
+
+    document.getElementById("btn-simulate-checkout").addEventListener("click", () => {
+      demoResult.hidden = false;
+    });
+
+    document.getElementById("btn-close-dialog").addEventListener("click", () => {
+      dialog.close();
+    });
+  </script>
 </body>
 </html>
